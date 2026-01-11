@@ -1,0 +1,855 @@
+@charset "UTF-8";
+/*共通部分のスタイル*/
+html{
+    font-size: 100%;
+    scroll-behavior: smooth;
+}
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.7;
+    margin: 36px;
+    padding: 0;
+    background-color: #ffffff;
+    color: #525365;
+} 
+a{
+    color: #525365;
+    text-decoration: none;
+}
+img{
+    max-width: 100%;
+    height: auto;
+}
+html {
+  scroll-padding-top: 120px; /* ヘッダーの高さに合わせる */
+}
+
+/* Header */
+.logo{
+    width: 170px;
+    height: auto;
+    margin: 0;
+}
+.main-nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0px 18px;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    margin: 0;
+    list-style: none;
+    padding: 0;
+    white-space: nowrap;
+    width: 100%;
+}
+.main-nav li{
+    margin: 0;
+    list-style: none;
+} 
+.main-nav a {
+    color: #525365;
+}
+.main-nav a:hover {
+    color: #afb4da;
+}
+.main-nav a .fa-brands.fa-square-instagram{
+    font-size: 1.7rem;
+    color: #525365; 
+    transition: color 0.15s ease;
+}
+.main-nav a:hover .fa-brands.fa-square-instagram {
+  color: #afb4da;
+}
+
+.page-header{
+    position: sticky;
+    top: 12px;
+    z-index: 1280;
+    width: 100%;
+    left: 0;
+    background: rgba(255,255,255,0.95);
+    /* full-width header; inner .wrapper handles content width/alignment */
+    border-radius: 0;
+}
+
+.page-header .wrapper{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 32px;
+}
+.wrapper{
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 4px;
+}
+/* Hero */
+.hero {
+    padding: 8rem 0 4rem;
+}
+.home-content {
+    text-align: left;
+    margin-top: 0;
+}
+.home-content h2 {
+    font-size: 3rem;
+    margin-bottom: 0;
+    line-height: 1;
+    text-align: left;
+} 
+.home-content p {
+    font-size: 1rem;
+    margin: 20px 0 20px 0;
+    text-align: left;
+    line-height: 0.5rem;
+}
+.home-text{
+    max-width: 600px;
+    margin: 3rem 0 3rem 0;
+    text-align: left;
+}
+/*見出し*/ 
+.page-title{
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    text-transform: none;
+    color:#525365;
+    margin: 2rem 0 1rem 0;
+    text-align: center;
+} 
+.big-bg{
+    background-size: cover;
+    background-position: center top;
+}
+#home{
+    /* 画像パス: CSS は style.css フォルダ内なので親フォルダの images を参照します */
+    background-image: url('../images/hero.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    min-height: 100vh;
+}
+/*button*/
+.button{
+    display: inline-block;
+    font-size: 1.25rem;
+    background-color: #afb4da;
+    color: #525365;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin: 12px auto;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.15s ease;
+}
+.button:hover{
+    background-color: #afb4da;
+    color: #fff;
+    transform: translateY(-2px);
+}
+.button--arrow::after{
+    content: "▶";
+    display: inline-block;
+    margin-left: 8px;
+    font-size: 0.95em;
+    transition: transform 0.15s ease;
+}
+.works-actions{
+    text-align: center;
+    padding: 1.25rem 0;
+    background: #fff;
+}
+/* Hero Visual */
+
+/* Works (制作実績) tiles */
+.works-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:1rem;
+    margin-top:1.5rem;
+    background-color: #fff;
+}
+.works .tile{
+    text-align: center;
+    width: 100%;
+    height: auto;
+    background: transparent;
+    color: #525365;
+}
+.works .tile-caption {
+  font-size: 1.25rem;
+  margin: 1rem 0 0.5rem 0;
+}
+.works.date{
+    font-size: 0.9rem;
+    color: #fff;
+    margin-bottom: 2rem;
+
+}
+.works .tile img {
+  border-radius: 8px;
+  display: block;
+  padding: 2rem;
+}
+
+/* Services section */
+.services{
+    padding: 4rem 0;
+    background: #fff;
+    color: #525365;
+    text-align: center;
+}
+.services-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:1rem;
+    margin-top:1.5rem;
+    background-color: #fff;
+}
+.services .tile{
+    text-align: center;
+    width: 100%;
+    height: auto;
+    background: transparent;
+    color: #525365;
+    background-color: #afb4da;
+    border-radius: 8px;
+    padding: 12px;
+    box-sizing: border-box;
+    margin-bottom: 1.5rem;
+}
+.services .tile img {
+  border-radius: 8px;
+  display: block;
+  margin: 0;
+  height: auto;
+  width: 100%;
+  max-width: 100%;
+}
+.services .tile-caption {
+  font-size: 1.25rem;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+.services .text{
+    font-size: 1rem;
+    color: #525365;
+    margin-bottom: 1rem;
+}
+/* Flow section */
+.flow{
+    padding: 4rem 0;
+    background: #afb4da;
+    color: #fff;
+    padding: 2rem;
+}
+.flow .title{
+    font-size: 2rem;
+    font-weight: 700;
+    display: flex;
+    align-items: left;
+    gap: 1rem;
+    margin-left: 2rem;
+}
+.flow-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1rem;
+    margin:2rem;
+    background-color: #afb4da;
+}
+.flow .tile{
+    text-align: left;
+    width: 100%;
+    height: auto;
+    background: transparent;
+    color: #525365;
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 12px;
+    box-sizing: border-box;
+    margin-bottom: 1.5rem;
+}
+.flow .tile-caption {
+  font-size: 1.25rem;
+  margin-top: 1rem;
+  margin-left: 2rem;
+  margin-left: 2rem;
+}
+.flow .text{
+    font-size: 0.9rem;
+    color: #525365;
+    margin-bottom: 1rem;
+    margin-left: 2rem;
+    margin-right: 2rem;
+    text-align: left;
+}
+.fa-solid.fa-1,
+.fa-solid.fa-2,
+.fa-solid.fa-3,
+.fa-solid.fa-4,
+.fa-solid.fa-5,     
+.fa-solid.fa-6{
+    font-size: 3rem;
+    margin-top: 1rem;
+    color: #afb4da;
+    text-align: center;
+}
+/*price section*/
+.price{
+  padding: 4rem 0;
+    background: #fff;
+    color: #525365;
+    text-align: center;
+}       
+.price-grid{
+     display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1rem;
+    margin:2rem;
+    background-color: #fff;
+}
+.price .tile{
+  text-align: center;
+    width: 100%;
+    height: auto;
+    background: transparent;
+    color: #525365;
+    background-color: rgba(0,0,0,0.05);
+    border-radius: 8px;
+    padding: 12px;
+    box-sizing: border-box;
+    margin: 1rem 1rem 1.5rem 1rem;
+}
+.price .tile-caption {
+  font-size: 1rem;
+  margin: 1rem;
+  background-color: rgba(175,180,218,0.5);
+  color: #525365;
+  padding: 8px;
+  border-radius: 24px;
+}
+.price .title{
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0.1rem 0;
+}
+.price .text1{
+    font-size: 1rem;
+    color: #525365;
+    margin: 1rem;
+    text-align: left;
+}
+.price .text2{
+    font-size: 1rem;
+    color: #525365;
+    text-align: left;
+    margin: 1rem 1rem 1rem 1rem;
+}
+.price .button{
+    margin-top: 1rem;
+}
+
+/* About section */
+.about{
+    padding: 0 0 2rem 0;
+    background:rgba(175,180,218,0.5);
+    color: #525365;
+    text-align: center;
+}
+.about .container{
+    padding: 0 0 2rem 0;
+    color: #525365;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+.about-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:1rem;
+    margin-top:1.5rem;
+}
+.about .tile{
+    text-align: left;
+    width: 100%;
+    height: auto;
+    color: #525365;
+}
+.about .tile img {
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto;
+  height: auto;
+  width: 80%;
+  max-width: 80%;
+}
+.about .text-main{
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    text-align: left;
+    line-height: 1;
+}
+.about .text1{
+    font-size: 1rem;
+    color: #525365;
+    margin-bottom: 2rem;
+    margin-right: 2rem;
+    text-align: left;
+}
+.about .text2{
+    font-size: 1rem;
+    color: #525365;
+    margin-bottom: 1rem;
+    margin-right: 2rem;
+    text-align: left;
+}
+.about .text3{
+    font-size: 1rem;
+    color: #525365;
+    margin-bottom: 1rem;
+    margin-right: 2rem;
+    text-align: left;
+}
+
+/* Contact form */
+.contact{
+    background: #fff;
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 1rem;
+    align-items: center;
+}
+.contact .container{
+    padding: 1rem 0 2rem 0;
+    background: #fff;
+    color: #525365;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+.contact .description{
+  text-align: left !important;
+  line-height: 1.6;
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+.contact-form{
+    max-width: 1000px;
+    margin: 1.5rem auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+.contact-form label{
+    font-weight: 600;
+}
+.contact-form input,
+.contact-form textarea{
+    padding: 12px 14px;
+    border-radius: 6px;
+    border: 1px solid #e6e6ea;
+    font-size: 1rem;
+}
+.contact-form input:focus,
+.contact-form textarea:focus{
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(122,129,184,0.08);
+    border-color: #7a81b8;
+}
+.privacy{
+    font-size: 0.9rem;
+    color: #525365;
+    margin-top: 12px;
+}
+.contact .button{
+    display: inline-block;
+    font-size: 1.25rem;
+    background-color: #afb4da;
+    color: #525365;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin: 12px auto;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.15s ease, opacity 0.15s ease;
+    border: none;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+}
+.contact .button:not(:disabled):hover,
+.contact .button:not(:disabled):focus{
+    background-color: #7a81b8;
+    color: #fff;
+    transform: translateY(-2px);
+    outline: none;
+    box-shadow: 0 4px 14px rgba(122,129,184,0.12);
+} 
+/* スクリーンリーダー用非表示ユーティリティ */
+.sr-only{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+  border: 1px solid #e6e6ea;
+}
+
+/* お問合せ内容チェック群 */
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+  width: 100%;
+  max-width: 1200px; /* 必要に応じて調整 */
+  padding: 12px;
+  border: 1px solid #e6e6ea;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-size: 1rem;
+  margin-bottom: 1.2rem;
+  display: block;
+}
+.contact-form {
+  margin: 0 auto;
+}
+
+
+.contact-form fieldset {
+  border: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+}
+.contact-form fieldset.inquiry-group {
+  border: 1px solid #e6e6ea;
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  background: #fff;
+}
+.contact-form .inquiry-group{
+  margin: 0.6rem 0;
+  display:flex;
+  flex-direction:column;
+  gap:0.4rem;
+  font-size: 0.95rem;
+  color:#525365;
+  border: 1px solid #e6e6ea;
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  background: #fff;
+  width: 100%;
+}
+.contact-form .inquiry-group legend {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+  padding: 0;
+}
+.contact-form .inquiry-group label{
+  display:flex;
+  align-items:center;
+  gap:0.6rem;
+}
+
+.contact-form .inquiry-group input[type="checkbox"]{
+  width: 1.12rem;
+  height: 1.12rem;
+  accent-color: #afb4da;
+  border: 1px solid #e6e6ea;
+  border-radius: 4px;
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  place-content: center;
+  position: relative;
+  cursor: pointer;
+}
+
+.contact-form input[type="checkbox"]:checked {
+  background-color: #afb4da;
+  color: #fff;
+}
+
+.contact-form input[type="checkbox"]:focus {
+  outline: 4px solid rgba(175, 180, 218, 0.12);
+  border-radius: 8px;
+}
+
+.contact-form input[type="checkbox"]::after {
+  content: "✔";
+  font-size: 1rem;
+  line-height: 1;
+  color: #fff;
+  transform: scale(0);
+  transition: transform 0.1s ease-in-out;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.contact-form input[type="checkbox"]:checked::after {
+    transform: scale(1);
+}
+/* 横並びにする */
+.privacy-consent {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-bottom: #afb4da;
+}
+.privacy-consent input[type="checkbox"] {
+  flex-shrink: 0;
+}
+.privacy-consent label {
+  display: inline;
+  margin: 0;
+}
+.privacy-consent {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 0.4rem; 
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.privacy-consent:hover {
+  background: rgba(175, 180, 218, 0.08);
+}
+
+.privacy-consent:hover label {
+  text-decoration: underline;
+  color: #afb4da; 
+}
+/* すべてのチェックボックスに統一デザインを適用 */
+.contact-form input[type="checkbox"]{
+  width: 1.12rem;
+  height: 1.12rem;
+  accent-color: #afb4da;
+  border: 1px solid #e6e6ea;
+  border-radius: 4px;
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  place-content: center;
+  position: relative;
+  cursor: pointer;
+}
+
+.contact-form input[type="checkbox"]:checked {
+  background-color: #afb4da;
+  color: #fff;
+}
+
+.contact-form input[type="checkbox"]::after {
+  content: "✔";
+  font-size: 1rem;
+  line-height: 1;
+  color: #fff;
+  transform: scale(0);
+  transition: transform 0.1s ease-in-out;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-form input[type="checkbox"]:checked::after {
+  transform: scale(1);
+}
+
+
+
+footer .logo{
+    width: 120px;
+    height: auto;
+    margin: 0;
+    display: block;
+    margin: 0 auto 1rem auto;
+}
+footer .fa-brands.fa-square-instagram{
+    font-size: 1.7rem;
+    color: #525365; 
+    transition: color 0.15s ease;
+    display: block;
+    margin: 0 auto 1rem auto;
+}
+footer .fa-brands.fa-square-instagram:hover {
+  color: #afb4da;
+}
+footer .wrapper{
+    text-align: center;
+}
+footer .container{
+    text-align: center;
+    color: #525365;
+    font-size: 0.9rem;
+}
+/* プライバシーポリシー全体 */
+.privacy-policy {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+  color: #525365;
+  line-height: 1.8;
+  font-size: 1rem;
+}
+
+/* 見出し */
+.privacy-policy h1,
+.privacy-policy h2,
+.privacy-policy h3 {
+  color: #7a81b8;
+  font-weight: 600;
+  margin-top: 2.4rem;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+
+.privacy-policy h1 {
+  font-size: 1.8rem;
+  border-bottom: 2px solid rgba(175, 180, 218, 0.3);
+  padding-bottom: 0.6rem;
+}
+
+.privacy-policy h2 {
+  font-size: 1.4rem;
+}
+
+.privacy-policy h3 {
+  font-size: 1.15rem;
+}
+
+/* 段落 */
+.privacy-policy p {
+  margin-bottom: 1.4rem;
+}
+
+/* 箇条書き */
+.privacy-policy ul,
+.privacy-policy ol {
+  margin: 1rem 0 1.5rem 1.4rem;
+  padding: 0;
+}
+
+.privacy-policy li {
+  margin-bottom: 0.6rem;
+}
+
+/* リンク */
+.privacy-policy a {
+  color: #7a81b8;
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+.privacy-policy a:hover {
+  color: #afb4da;
+}
+
+/* セクションの区切り */
+.privacy-policy section {
+  margin-bottom: 2.5rem;
+}
+
+
+
+/* 既存: 無効化ボタンの見た目（存在しない場合は追加してください） */
+.contact-form .button:disabled{
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  background-color: #afb4da;
+  color: #525365;
+  border: none;
+}
+
+@media (max-width:768px){
+  .works-grid{grid-template-columns:1fr;}
+}
+.site-footer{padding:1rem 0;text-align:center;color:var(--muted);font-size:.9rem}
+
+/* Responsive */
+@media (max-width:768px){
+  .main-nav{display:none}
+  .menu-toggle{display:block}
+  .hero-inner{flex-direction:column;text-align:center}
+  .features .grid{grid-template-columns:1fr}
+}
+
+/* works.html */
+.works-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+.work-card {
+  display: block;
+}
+@media (min-width: 768px) {
+  .works-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.works-intro {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.works-content {
+  padding: 4rem 0;
+  background: #fff;
+  color: #525365;
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: left;
+}
+.work-card {
+  overflow: hidden;
+  display: block;
+}
+.work-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+.work-card:hover img {
+  transform: scale(1.05);
+}
+
+#about,
+#contact {
+  scroll-margin-top: 140px; /* 少し大きめにする */
+}
+
+#about .page-title,
+#contact .page-title {
+  margin-top: 0;
+}
+
+.about,
+.contact {
+  padding-top: 0;
+  scroll-margin-top: 100px;
+}
+

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Saya Design website -a simple and beautiful landing page template for practice.">
+    <title>Saya Design website</title>
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="style.css/style.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<script src="https://kit.fontawesome.com/4ee20011d2.js" crossorigin="anonymous"></script>
+
+</head>
+<body>
+  <header class="page-header">
+      <div class="wrapper">
+        <h1><a href="index.html"><img class="logo" src="images/logo.png" alt="Saya Design Logo"></a></h1>
+        <nav>
+         <ul class="main-nav">
+          <li><a href="#works">制作実績</a></li>
+          <li><a href="#">料金</a></li>
+          <li><a href="#about">私について</a></li>
+          <li><a href="#contact">お問い合わせ</a></li>
+          <li><a href="https://www.instagram.com/saya_webdesign/" target="_blank" class="fa-brands fa-square-instagram"></a></li>
+         </ul>
+        </nav>
+      </div>
+    </header>
+    <div class="privacy-policy wrapper">
+      <h2 class="page-title">プライバシーポリシー</h2>
+      <div class="privacy-policy-content">
+        <h3>1.はじめに</h3>
+        <p>Saya Design（以下「当社」）は、お問い合わせいただいた方の個人情報の保護を重要視し、以下の方針に基づいて適切に取り扱います。</p>
+
+        <h3>2.取得する情報</h3>
+        <p>お問い合わせフォームを通じて、以下の情報を取得する場合があります。</p>
+        <ul>
+         <li>お名前</li>
+         <li>メールアドレス</li>
+         <li>お問合せの内容</li>
+         <li>その他、任意でご提供いただいた情報</li>
+        </ul>
+
+        <h3>3.利用目的</h3>
+        <p>取得した情報は、以下の目的のために使用します。</p>
+        <ul>
+         <li>お問い合わせへの回答</li>
+         <li>サービスの提供</li>
+         <li>ご依頼内容の確認・調整</li>
+         <li>※上記以外の目的で使用することはありません。</li>
+        </ul>
+        <h3>4.情報の管理</h3>
+        <p>取得した個人情報は、適切な方法で管理し、漏洩・改ざん・不正アクセス等の防止に努めます。</p>
+
+        <h3>5.第三者への提供</h3>
+        <p>個人情報に関するお問い合わせは、当社のお問い合わせフォームからご連絡ください。</p>
+
+        <h3>6.外部サービスの利用</h3>
+        <p>当社では、以下の外部サービスを利用する場合があります
+        <br>これらのサービスにより取得される情報については、各サービス提供元のプライバシーポリシーをご確認ください。</p>
+        <ul>
+         <li>メール送信サービス（Outlook）</li>
+         <li>クラウドストレージ（Google Drive）</li>
+         <li>フォーム管理サービス（Google Forms）</li>
+         <li>Web解析ツール（Google Analytics）</li>
+        </ul>
+        <h3>7.プライバシーポリシーの変更</h3>
+        <p>必要に応じて、本ポリシーを変更することがあります。変更後は本ページにて速やかにお知らせします。</p>
+        <h3>8.お問い合わせ</h3>
+        <p>個人情報に関するお問い合わせは、当社のお問い合わせフォームからご連絡ください。</p>
+        <h3>制定日</h3>
+        <p>2026年4月1日</p>
+      </div>
+    </div>
+   
+    <footer class="site-footer">
+      <div class="wrapper">
+       <a href="index.html"><img class="logo" src="images/logo.png" alt="Saya Design Logo"></a>
+       <a href="https://www.instagram.com/saya_webdesign/" target="_blank" class="fa-brands fa-square-instagram"></a>
+      </div>
+      <div class="container">© 2026 Saya Design. All Rights Reserved.</div>
+    </footer>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  const form = document.querySelector('.contact-form');
+  if(!form) return;
+
+  const privacyCheckbox = form.querySelector('#privacy');
+  const inquiryCheckboxes = Array.from(form.querySelectorAll('input[name="inquiry[]"]'));
+  const nameInput = form.querySelector('#name');
+  const emailInput = form.querySelector('#email');
+  const submitBtn = form.querySelector('button[type="submit"]');
+
+  function atLeastOneInquirySelected(){
+    return inquiryCheckboxes.some(cb => cb.checked);
+  }
+
+  function requiredInfoValid(){
+    return nameInput && nameInput.value.trim() !== '' && emailInput && emailInput.checkValidity();
+  }
+
+  function updateSubmitState(){
+    if(!submitBtn || !privacyCheckbox) return;
+    submitBtn.disabled = !(privacyCheckbox.checked && atLeastOneInquirySelected() && requiredInfoValid());
+  }
+
+  // 初期状態 & イベント登録
+  updateSubmitState();
+  privacyCheckbox.addEventListener('change', updateSubmitState);
+  inquiryCheckboxes.forEach(cb => cb.addEventListener('change', updateSubmitState));
+  if(nameInput) nameInput.addEventListener('input', updateSubmitState);
+  if(emailInput) emailInput.addEventListener('input', updateSubmitState);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Saya Design website -a simple and beautiful landing page template for practice.">
+    <title>Saya Design website</title>
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="style.css/style.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<script src="https://kit.fontawesome.com/4ee20011d2.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+  <header class="page-header">
+      <div class="wrapper">
+        <h1><a href="index.html"><img class="logo" src="images/logo.png" alt="Saya Design Logo"></a></h1>
+        <nav>
+         <ul class="main-nav">  
+          <li><a href="works.html">制作実績</a></li>
+          <li><a href="price.html">料金</a></li>
+          <li><a href="index.html#about">私について</a></li>
+          <li><a href="index.html#contact">お問い合わせ</a></li>
+          <li><a href="https://www.instagram.com/saya_webdesign/" target="_blank" class="fa-brands fa-square-instagram"></a></li>
+         </ul>
+        </nav>
+      </div>
+    </header>
+    <div class="works wrapper">
+      <h2 class="page-title">制作実績</h2>
+      <div class="works-intro">
+      <p class="works-content">
+        これまでの制作実績を掲載しています。<br>詳細ページでは、どのプランの参考にいただけるかも記載しております。
+      </p>
+      </div>
+    </div>
+    <div id="works-list" class="works-list wrapper"></div>
+    
+       <footer class="site-footer">
+      <div class="wrapper"></div>
+       <a href="index.html"><img class="logo" src="images/logo.png" alt="Saya Design Logo"></a>
+       <li><a href="https://www.instagram.com/saya_webdesign/" target="_blank" class="fa-brands fa-square-instagram"></a></li>
+      </div>
+      <div class="container">© 2026 Saya Design. All Rights Reserved.</div>
+   
+    </footer>
+<script>
+fetch("https://saya-design.microcms.io/api/v1/works", {
+  headers: {
+    "X-MICROCMS-API-KEY": "WD5QVBuwhUFnrfxiAMb2IzrUVaUTWqHtldpX"
+  }
+})
+  .then(res => res.json())
+  .then(data => {
+    const container = document.getElementById("works-list");
+    let html = "";
+
+    data.contents.forEach(item => {
+      html += `
+        <a href="work.html?slug=${item.id}" class="work-card">
+          <img src="${item.eyecatch.url}" alt="${item.title}">
+          <h3>${item.title}</h3>
+        </a>
+      `;
+    });
+
+    container.innerHTML = html;
+  });
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  const form = document.querySelector('.contact-form');
+  if(!form) return;
+
+  const privacyCheckbox = form.querySelector('#privacy');
+  const inquiryCheckboxes = Array.from(form.querySelectorAll('input[name="inquiry[]"]'));
+  const nameInput = form.querySelector('#name');
+  const emailInput = form.querySelector('#email');
+  const submitBtn = form.querySelector('button[type="submit"]');
+
+  function atLeastOneInquirySelected(){
+    return inquiryCheckboxes.some(cb => cb.checked);
+  }
+
+  function requiredInfoValid(){
+    return nameInput && nameInput.value.trim() !== '' && emailInput && emailInput.checkValidity();
+  }
+
+  function updateSubmitState(){
+    if(!submitBtn || !privacyCheckbox) return;
+    submitBtn.disabled = !(privacyCheckbox.checked && atLeastOneInquirySelected() && requiredInfoValid());
+  }
+
+  // 初期状態 & イベント登録
+  updateSubmitState();
+  privacyCheckbox.addEventListener('change', updateSubmitState);
+  inquiryCheckboxes.forEach(cb => cb.addEventListener('change', updateSubmitState));
+  if(nameInput) nameInput.addEventListener('input', updateSubmitState);
+  if(emailInput) emailInput.addEventListener('input', updateSubmitState);
+});
+</script>
+</body>
+</html>
